@@ -46,3 +46,26 @@ npm run build
 ```sh
 npm run lint
 ```
+
+### Run End-to-End Tests with [Playwright](https://playwright.dev/)
+
+```sh
+# Run all e2e tests
+npm run test:e2e
+
+# Run tests in UI mode
+npm run test:e2e:ui
+
+# Run tests in headed mode (see browser)
+npm run test:e2e:headed
+```
+
+**Note**: The project is configured to use the system's Chromium browser. If you encounter browser-related errors, you may need to install Chromium:
+
+```sh
+# On Ubuntu/Debian
+sudo apt-get install chromium-browser
+
+# Or install Playwright browsers
+npx playwright install chromium
+```
