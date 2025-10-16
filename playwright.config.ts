@@ -13,18 +13,26 @@ export default defineConfig({
   use: {
     baseURL: 'http://localhost:5173',
     trace: 'on-first-retry',
+    // Use system chromium if available
+    channel: process.env.CI ? undefined : 'chromium',
   },
 
   projects: [
     {
       name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
+      use: {
+        ...devices['Desktop Chrome'],
+        // Use system chromium
+        launchOptions: {
+          executablePath: '/usr/bin/chromium-browser',
+        },
+      },
     },
   ],
 
   webServer: {
     command: 'npm run dev',
     url: 'http://localhost:5173',
-    reuseExistingServer: !process.env.CI,
+    reuseExistingServer: true,
   },
 })
