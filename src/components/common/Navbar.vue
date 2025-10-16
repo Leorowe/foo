@@ -8,6 +8,7 @@ import { RouterLink } from 'vue-router'
       <RouterLink to="/" class="text-2xl font-bold text-primary">TravelSite</RouterLink>
       <div class="hidden md:flex items-center space-x-6">
         <RouterLink to="/" class="text-gray-600 hover:text-primary-dark">主页</RouterLink>
+        <RouterLink to="/about" class="text-gray-600 hover:text-primary-dark">关于</RouterLink>
         <RouterLink to="/booking" class="text-gray-600 hover:text-primary-dark">预定</RouterLink>
       </div>
       <div class="md:hidden">
